@@ -34,3 +34,14 @@ function renderTodos() {
     updateStats();
     localStorage.setItem('todos', JSON.stringify(todos));
 }
+
+// Create (Add) a new to-do item
+function addTodo() {
+    const text = todoInput.value.trim();
+    if (text) {
+        todos.push({ text, completed: false });
+        todoInput.value = '';
+        renderTodos();
+    }
+}
+
