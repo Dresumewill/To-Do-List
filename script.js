@@ -35,6 +35,25 @@ function renderTodos() {
     localStorage.setItem('todos', JSON.stringify(todos));
 }
 
+// Function to delete all completed task at once
+window.clearCompleted = function() {
+    todos = todos.filter(todo => !todo.completed);
+
+    renderTodos();
+};
+
+// Update the updateStats function to handle the count more clearly
+function updateStats() {
+    const activeCount = todos.filter(todo => !todo.completed).length;
+    itemsLeft.textContent = `${activeCount} ${activeCount === 1 ? 'item' : 'items'} left`;
+
+    // optional: hide the clear button if there are no completed items
+    const hasCompleted = todos.some(todo => todo.completed);
+    const clearBtn = document.getElementById('clear-completed');
+    clearBtn.style.visibility = hasCompleted ? 'visible' : 'hidden';
+    clearBtn.style.opacity = hasCompleted ? '1' : '0';
+}
+
 // Create (Add) a new to-do item
 function addTodo() {
     const text = todoInput.value.trim();
@@ -71,6 +90,23 @@ filterBtns.forEach(btn => {
     });
 });
 
-// 
+// Event Listeners
+addBtn.addEventListener('click', addTodo);
+todoInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') addTodo();
+});
+
+// Initial Load
+renderTodos();
 
 // Clear completed to-do
+clearCompletedBtn.addEventListener('click', () => {
+    todos = todos.filter(todo => !todo.completed);
+    renderTodos();
+});
+
+// Dark Mode Toggle
+const darkModeToggle = document.getElementById('dark-mode-toggle');
+darkModeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+});
