@@ -61,4 +61,16 @@ function updateStats() {
     itemsLeft.textContent = `${activeCount} item left`;
 }
 
+// Filter logic
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelector('.filter-btn.active').classList.remove('active');
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        renderTodos();
+    });
+});
+
+// 
+
 // Clear completed to-do
