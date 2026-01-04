@@ -45,3 +45,20 @@ function addTodo() {
     }
 }
 
+// Update and Delete
+window.toggleTodo = (index) => {
+    todos[index].completed = !todos[index].completed;
+    renderTodos();
+};
+
+window.deleteTodo = (index) => {
+    todos.splice(index, 1);
+    renderTodos();
+};
+
+function updateStats() {
+    const activeCount = todos.filter(todo => !todo.completed).length;
+    itemsLeft.textContent = `${activeCount} item left`;
+}
+
+// Clear completed to-do
