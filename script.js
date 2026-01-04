@@ -5,9 +5,32 @@ const clearCompletedBtn = document.getElementById('clear-completed-btn');
 const filterBtns = document.querySelectorAll('.filter-btn');
 const itemsLeft = document.getElementById('items-left');
 
-// Function to update the count of items left
-function updateItemsLeft() {
-    const totalItems = todoList.children.length;
-    const completedItems = todoList.querySelectorAll('.completed').length;
-    itemsLeft.textContent = totalItems - completedItems;
+// Function to update the count of items left 
+// Initialize state
+let todos = JSON.parse(localStorage.getItem('todos')) || [];
+let filter = 'all';
+
+// Render function (The "Heart" of the application)
+function renderTodos() {
+    todoList.innerHTML = '';
+
+    // Filter todos based on the current selection
+    const filteredTodos = todos.filter(todo => {
+        if (filter === 'active') return !todo.completed;
+        if (filter === 'completed') return todo.completed;
+        return true;
+    });
+
+    filteredTodos.forEach((todo, index) => {
+        const li = document.createElement('li');
+        li.className = `todo-item ${todo.completed ? 'completed' : ''}`;
+        li.innerHTML = `
+            <span onclick="toggleTodo(${index})">${todo.text}</span>
+            <button class="delete-btn" onclick="deleteTodo(${index})">🗑️</button>
+        `;
+        todoList.appendChild(li);
+    });
+
+    updateStats();
+    localStorage.setItem('todos', JSON.stringify(todos));
 }
